@@ -1,0 +1,13 @@
+{
+    "SCHEDULE_MULTI_CREATE": true,
+    "MODAL_SERVICE_FEEDBACK": true,
+    "PUSH_NOTIFICATIONS": true,
+    "MODAL_OVERALL_USER_EXPERIENCE": true,
+    "STUDENT_MY_PAGE": true,
+    "COMMUNITY_EVENTS": true,
+    "CURRICULUM": false,
+    "ACCOUNT_RESTRICTIONS": true,
+    "TEACHER_FEEDBACK": true,
+    "ANNOUNCEMENTS": true,
+    "CAROUSEL": true
+}

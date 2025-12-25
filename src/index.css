@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+
+/* global classes */
+.form-control {
+    line-height: 20px;
+}
+
+.content-container{
+    @apply flex flex-col bg-white rounded-lg p-4 lg:p-8 border border-default-border;
+}
+
+.content-section{
+    @apply p-4 lg:p-8 border border-default-border rounded-lg
+}
+
+.header-title{
+    @apply font-semibold text-sm md:text-lg tracking-wider w-auto text-black;
+}
+
+.control-label{
+    @apply font-normal text-[11px] md:text-[13px] text-black; 
+}
+
+.control-label-bold{
+    @apply font-semibold text-[11px] md:text-[13px] text-black;
+
+}
+.small-control {
+    height: 40px;
+}
+
+.big-control {
+    height: 50px;
+}
+
+.bg-confirm-text-status {
+    @apply bg-blue-100 text-blue-900
+}
+
+.bg-attended-text-status {
+    @apply bg-green-100 text-green-900
+}
+
+.bg-noshow-text-status {
+    @apply bg-yellow-100 text-yellow-900
+}
+
+.bg-cancel-text-status {
+    @apply bg-red-100 text-red-900
+}
+
+.br-b-100 {
+    border-bottom-right-radius: 108%;
+    border-bottom-left-radius: 100%;
+}
+
+
+/* Dropdown custom style */
+.style-chooser {
+    display:flex;
+    width: 100%;
+    color:black;
+    width: auto;
+}
+
+.style-chooser .vs__dropdown-toggle{
+    background:#E4ECF0;
+    border: 1px #A6BBC7;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.style-chooser .vs__search{
+    @apply font-semibold text-[13px] bg-control-blue;
+}
+
+.style-chooser .vs__search::placeholder{
+    @apply truncate bg-control-blue border-0 text-gray-400 text-[15px] tracking-[0.1em];
+}
+.style-chooser .vs__selected-options{
+    display:flex;
+    width:100%;
+    padding: 3px;
+    overflow: hidden;
+}
+.style-chooser .vs__selected-options .vs__selected{
+    @apply truncate tracking-[0.1em] text-[13px] font-semibold h-auto rounded-xl;
+    
+}
+
+.style-chooser .vs__dropdown-menu {
+    background: white;
+    border: none;
+    color:black;
+    @apply w-auto min-w-full text-[15px] font-semibold ;
+   
+}
+
+/* Vimeo Player */
+.vimeo-player iframe {
+    @apply w-full h-full aspect-video border-0;
+}
+
+/* Date Picker */
+.dp__range_between {
+    @apply bg-blue-100
+}
+
+.dp__main div{
+    width: 100%;
+}
+
+.dp__overlay{
+    height: 88%;
+    position: fixed;
+}
+
+/*Rich Text Editor */
+.preview-rich-text-box .ql-toolbar {
+    display:none;
+}
+
+.preview-rich-text-box .ql-container {
+    border:none;
+}
+
+.preview-rich-text-box .ql-container .ql-editor {
+    padding: 0;
+    @apply flex flex-col gap-2;
+}
+
+.ql-toolbar {
+    @apply rounded-t-lg;
+}
+
+.vcp__header{
+    pointer-events: all !important
+}
+.study-video-list-collapsible .vcp__header{
+    @apply bg-control-blue border-b border-default-border;
+}
+
+.study-video-list-collapsible .vcp__body{
+    @apply bg-white px-4 lg:px-8;
+}
+
+.study-video-list-collapsible .vcp__header .vcp__header-icon{
+    @apply rounded-full bg-white border border-default-border;
+}

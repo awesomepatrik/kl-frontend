@@ -1,0 +1,106 @@
+<html>
+    <head>
+        <title>Lesson Reminder</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            clifford: '#da373d',
+                            'body-blue': '#1F70D2',
+                            blackish:'#051222',
+                            'light-blue':'#1F70D2'
+                        }
+                    }
+                }
+            }
+        </script>
+        <style >
+            .subtitle{
+                color:#372912;
+            }
+            .label{
+                color: #051222
+            }
+        </style>
+    </head>
+
+    <body class=" bg-body-blue">
+        
+        <div class="flex flex-col w-full h-full items-center justify-center px-2 lg:px-0 lg:my-24">
+            <div class="flex flex-shrink-0 items-center justify-center w-full lg:w-[600px] bg-blackish h-[54px]">
+                <img class="" src="../kredo-logo.svg" alt="plant"/>
+            </div>
+
+            <div class="flex flex-col h-auto items-center w-full lg:w-[600px] bg-white">
+                <div class="flex w-full justify-center bg-gray-100 pt-5 mb-7">
+                    <img class="-mr-6 z-10" src="./header_image.svg"/>
+                </div>
+
+                <h2 class="text-light-blue font-[600] text-[22px] leading-[30px] text-center mb-4">Hey John!, it’s time to learn</h2>
+                <div class="border-t-2 border-light-blue w-[30px] mb-3"></div>
+                <p class="subtitle font-[400] text-[13px] leading-[26px] text-center mb-5 px-2 lg:px-0 ">
+                    久米誓さん、こんにちは！<br>
+                    下記の内容でオンラインレツスンを予約が確定しましたのでご確認ください。
+                </span>
+
+                <div class="flex h-full flex-col w-full lg:w-[400px] px-2 lg:px-0 items-center mb-5 divide-y divide-bg-gray-200">
+                    <div class="flex w-full justify-between items-center py-3">
+                        <span class="label font-[400] text-[13px] leading-[18px]">オンラインレツスンID: </span>
+                        <span class="label font-[600] text-[13px] leading-[18px]">RES093270728</span> </span>
+                    </div>
+                    <div class="flex w-full justify-between items-center py-3">
+                        <span class="label font-[400] text-[13px] leading-[18px]">オンラインレツスンID: </span>
+                        <span class="label font-[600] text-[13px] leading-[18px]">RES093270728</span> </span>
+                    </div>
+                    <div class="flex w-full justify-between items-center py-3">
+                        <span class="label font-[400] text-[13px] leading-[18px]">オンラインレツスンID: </span>
+                        <span class="label font-[600] text-[13px] leading-[18px]">RES093270728</span> </span>
+                    </div>
+                    <div class="flex justify-center border-t border-gray-200 w-full mb-5"></div>
+
+                    <button class="h-[50px] text-white font-[600] text-[13px] leading-[20px] text-center bg-body-blue rounded-lg mt-5 w-full mb-5">アカウントを作成する</button>
+                </div>
+
+                <p class="subtitle font-[400] text-[13px] leading-[26px] text-center mb-5 px-10">
+                    本メールアドレスは送信専用のため、返信できません。 お問い合わせはSlackのStudent Supportアカウントまでお願いします。 
+                </span>
+            </div>
+
+            <div class="flex flex-shrink-0  bg-blackish w-full lg:w-[600px] h-[54px] font-400 text-[13px] leading-[18px] text-white px-5">
+                <div class="flex flex-wrap w-full items-center justify-evenly">
+                    <span class="text-center">
+                        © 2021 Kredo Japan
+                    </span>
+    
+                    <div class="flex items-center gap-1">
+                        <svg width="20" height="13" viewBox="0 0 20 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19.0286 12.2685C18.6429 12.7316 18.0714 12.9995 17.4686 12.9998H2.03119C1.42844 12.9995 0.856924 12.7316 0.471191 12.2685L7.9218 6.06104L8.69368 6.58917C9.32953 7.02792 10.1703 7.02792 10.8062 6.58917L11.5781 6.06104L19.0286 12.2685Z" fill="#1F70D2"/>
+                            <path d="M19.1428 0.885675L11.5785 6.06127L10.8066 6.5894C10.1707 7.02815 9.32993 7.02815 8.69409 6.5894L7.9222 6.06127L0.35791 0.877525C0.738539 0.32867 1.36372 0.000903997 2.03167 2.80237e-05H17.4691C18.14 -0.00351395 18.7683 0.328899 19.1428 0.885675Z" fill="#4F9EFF"/>
+                            <path d="M7.92188 6.06114L0.471271 12.2686C0.166319 11.9042 -0.000535181 11.4439 3.61056e-05 10.9686V2.03117C-0.00243947 1.61897 0.122444 1.21602 0.357547 0.877441L7.92188 6.06114Z" fill="#458DE4"/>
+                            <path d="M19.5 2.03136V10.9688C19.5005 11.4441 19.3337 11.9043 19.0287 12.2688L11.5781 6.06133L19.1425 0.885742C19.3764 1.22189 19.5012 1.62183 19.5 2.03136Z" fill="#458DE4"/>
+                        </svg>
+                        <span class="text-center">
+                            sales@kredo.ph
+                        </span>
+                    </div>
+    
+                    <div class="flex items-center gap-1">
+                        <svg width="15" height="20" viewBox="0 0 15 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5857 12.1775L14.4477 15.4027C14.7048 15.848 14.5522 16.4174 14.1069 16.6745L13.3006 17.14L10.5076 12.3022L11.3139 11.8367C11.7592 11.5796 12.3286 11.7322 12.5857 12.1775Z" fill="#1F70D2"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M5.94649 7.66766C6.30542 8.56232 6.71993 9.43367 7.18759 10.2766C7.68377 11.1031 8.23113 11.8977 8.82646 12.6559C9.01701 12.8994 9.35771 12.9655 9.6255 12.8109L10.507 12.302L13.3001 17.1397L11.9563 17.9156C9.80619 19.157 6.98268 16.1285 4.49995 11.8283C2.01722 7.52811 0.806291 3.56867 2.9564 2.3273L4.30022 1.55145L7.09329 6.38919L6.21175 6.89815C5.94401 7.05279 5.8309 7.38089 5.94649 7.66766Z" fill="#4F9EFF"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.37839 1.42702L8.24043 4.65219C8.49753 5.09749 8.34496 5.66689 7.89966 5.92399L7.09337 6.3895L4.30029 1.55176L5.10658 1.08625C5.55189 0.82915 6.12129 0.981722 6.37839 1.42702Z" fill="#1F70D2"/>
+                        </svg>
+                        <span class="text-center">
+                            920-2930 (8:00 ~ 19:00)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </body>
+</html>

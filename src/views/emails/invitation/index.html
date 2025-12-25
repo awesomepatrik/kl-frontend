@@ -1,0 +1,271 @@
+<html>
+    <head>
+        <title>Invitation</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style >
+           html, body {
+                min-height: 100%;
+                width: 100%;
+                margin:0;
+            }
+            .title{
+                color:#1F70D2;
+                font-weight: 600;
+                font-size:22px;
+                text-align: center;
+                margin-bottom: 1rem;
+                line-height: 30px;
+            }
+            .subtitle{
+                color:#372912;
+                font-weight: 400;
+                font-size:13px;
+                line-height: 26px;
+                text-align: center;
+                margin-bottom: 1.25rem;
+            }
+            .container {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height:auto;
+                width:100%;
+            }
+            .header{
+                display: flex;
+                flex-shrink: 0;
+                align-items: center;
+                justify-content: center;
+                background-color: #051222;
+                height: 54px;
+            }
+            .content{
+                display:flex;
+                flex-direction: column;
+                height: auto;
+                align-items: center;
+                background-color: white;
+            }
+            .subcontent{
+                display: flex;
+                height: 100%;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 1.25rem;
+            }
+            .subcontent .item{
+                display: flex;
+                width:100%;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+                border-bottom: 1px solid;
+                border-color:#e5e7eb
+            }
+            .subcontent .item .label{
+                color: #051222;
+                font-weight:400;
+                font-size:13px;
+                line-height:18px;
+            }
+            .subcontent .item .label-dark{
+                color: #051222;
+                font-weight:600;
+                font-size:13px;
+                line-height:18px;
+            }
+            .button-primary{
+                height:50px;
+                color:white;
+                font-weight: 600;
+                font-size:13px;
+                line-height: 20px;
+                text-align: center;
+                background-color: #1F70D2;
+                border-radius: 0.5rem;
+                margin-top:1.25rem;
+                width:100%;
+                margin-bottom:1.25rem;
+                border: none;
+                display:flex;
+                text-align: center;
+                justify-content: center;
+                align-items: center;
+                text-decoration: none;
+            }
+            .subtitle-end{
+                color:#372912;
+                font-weight: 400;
+                font-size:13px;
+                line-height:26px;
+                text-align: center;
+                margin-bottom:1.25rem;
+                padding-left:2.5rem;
+                padding-right:2.5rem;
+            }
+            .footer{
+                display:flex;
+                flex-shrink: 0;
+                background-color: #051222;
+                height:54px;
+                font-weight: 400;
+                font-size:13px;
+                line-height: 18px;
+                color:white;
+            }
+            .footer > div{
+                
+                display: flex;
+                justify-content:space-evenly;
+                width:100%;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            .footer-item{
+                display: flex;
+                align-items: center;
+                gap: 0.25rem
+            }
+
+
+            /* Mobile */
+            @media (max-width: 600px){
+                .container {
+                   padding:0.5rem;
+
+                    width:100%;
+                }
+                .header{
+                    width: 100%;
+                }
+                .content{
+                    width:100%;
+                }
+                .subtitle{
+                    padding-left: 0.5rem;
+                    padding-right: 0.5rem
+                }
+                .subcontent{
+                    width:100%;
+                    box-sizing: border-box;
+                    padding-left: 1.5rem;
+                    padding-right: 1.5rem
+                }
+                .footer{
+                    width:100%;
+                    box-sizing: border-box;
+                     padding-left: 1.5rem;
+                    padding-right: 1.5rem
+                }
+            }
+            /* Desktop */
+            @media (min-width: 600px){
+                .container{
+                    margin-bottom: 3rem;
+                    margin-top: 3rem;
+                }
+                .header{
+                    width:600px;
+                }
+                .content{
+                    width: 600px;
+                    padding:0;
+                }
+                .subtitle{
+                    padding: 0;
+                }
+                .subcontent{
+                    width:400px;
+                    padding:0
+                }
+                .footer{
+                    width:600px;
+                }
+            }
+        </style>
+    </head>
+
+    <body style="background-color: #1F70D2">
+        
+        <div class="container">
+           
+            <!--Header-->
+            <div class="header">
+                <img class="" src="../kredo-logo.svg" alt="plant"/>
+            </div>
+            <!--end Header-->
+
+            <!--Content-->
+            <div class="content">
+                <div style="display:flex; width:100%; justify-content:center; align-items: flex-end; background-color:#F5F8FA; padding-top:1.25rem; margin-bottom:1.75rem">
+                    <img src="../plant.svg" alt="plant"/>
+                    <img style="margin-left:-2.5rem" src="./header_image.svg"/>
+                </div>
+
+                <h2 class="title">Invitation for you</h2>
+                <div style="border-top: 2px solid; border-color:#1F70D2; width:30px; margin-bottom: 0.75rem"></div>
+                <p class="subtitle">
+                    久米誓さん、こんにちは！<br>
+                    下記の内容でオンラインレツスンを予約が確定しましたのでご確認ください。
+                </span>
+
+                <div class="subcontent">
+                    <div class="item">
+                        <span class="label">オンラインレツスンID: </span>
+                        <span class="label-dark">RES093270728</span> </span>
+                    </div>
+                    <div class="item">
+                        <span class="label">オンラインレツスンID: </span>
+                        <span class="label-dark">RES093270728</span> </span>
+                    </div>
+                    <div class="item">
+                        <span class="label">オンラインレツスンID: </span>
+                        <span class="label-dark">RES093270728</span> </span>
+                    </div>
+
+                    <a href="#" class="button-primary">アカウントを作成する</a>
+                </div>
+
+                <p class="subtitle-end">
+                    本メールアドレスは送信専用のため、返信できません。 お問い合わせはSlackのStudent Supportアカウントまでお願いします。 
+                </span>
+            </div>
+
+            <div class="footer">
+                <div>
+                    <span style="text-align:center">
+                        © 2021 Kredo Japan
+                    </span>
+    
+                    <div class="footer-item">
+                        <svg width="20" height="13" viewBox="0 0 20 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19.0286 12.2685C18.6429 12.7316 18.0714 12.9995 17.4686 12.9998H2.03119C1.42844 12.9995 0.856924 12.7316 0.471191 12.2685L7.9218 6.06104L8.69368 6.58917C9.32953 7.02792 10.1703 7.02792 10.8062 6.58917L11.5781 6.06104L19.0286 12.2685Z" fill="#1F70D2"/>
+                            <path d="M19.1428 0.885675L11.5785 6.06127L10.8066 6.5894C10.1707 7.02815 9.32993 7.02815 8.69409 6.5894L7.9222 6.06127L0.35791 0.877525C0.738539 0.32867 1.36372 0.000903997 2.03167 2.80237e-05H17.4691C18.14 -0.00351395 18.7683 0.328899 19.1428 0.885675Z" fill="#4F9EFF"/>
+                            <path d="M7.92188 6.06114L0.471271 12.2686C0.166319 11.9042 -0.000535181 11.4439 3.61056e-05 10.9686V2.03117C-0.00243947 1.61897 0.122444 1.21602 0.357547 0.877441L7.92188 6.06114Z" fill="#458DE4"/>
+                            <path d="M19.5 2.03136V10.9688C19.5005 11.4441 19.3337 11.9043 19.0287 12.2688L11.5781 6.06133L19.1425 0.885742C19.3764 1.22189 19.5012 1.62183 19.5 2.03136Z" fill="#458DE4"/>
+                        </svg>
+                        <span style="text-align:center">
+                            sales@kredo.ph
+                        </span>
+                    </div>
+    
+                    <div class="footer-item">
+                        <svg width="15" height="20" viewBox="0 0 15 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5857 12.1775L14.4477 15.4027C14.7048 15.848 14.5522 16.4174 14.1069 16.6745L13.3006 17.14L10.5076 12.3022L11.3139 11.8367C11.7592 11.5796 12.3286 11.7322 12.5857 12.1775Z" fill="#1F70D2"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M5.94649 7.66766C6.30542 8.56232 6.71993 9.43367 7.18759 10.2766C7.68377 11.1031 8.23113 11.8977 8.82646 12.6559C9.01701 12.8994 9.35771 12.9655 9.6255 12.8109L10.507 12.302L13.3001 17.1397L11.9563 17.9156C9.80619 19.157 6.98268 16.1285 4.49995 11.8283C2.01722 7.52811 0.806291 3.56867 2.9564 2.3273L4.30022 1.55145L7.09329 6.38919L6.21175 6.89815C5.94401 7.05279 5.8309 7.38089 5.94649 7.66766Z" fill="#4F9EFF"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.37839 1.42702L8.24043 4.65219C8.49753 5.09749 8.34496 5.66689 7.89966 5.92399L7.09337 6.3895L4.30029 1.55176L5.10658 1.08625C5.55189 0.82915 6.12129 0.981722 6.37839 1.42702Z" fill="#1F70D2"/>
+                        </svg>
+                        <span style="text-align:center">
+                            920-2930 (8:00 ~ 19:00)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </body>
+</html>

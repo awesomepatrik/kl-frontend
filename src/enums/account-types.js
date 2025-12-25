@@ -1,0 +1,10 @@
+export const koc_english = 1
+export const koc_it = 2
+export const private_lesson_english = 3
+export const private_lesson_it = 4
+export const account_default = 5
+export const esports = 6
+export const trial = 7
+export const basic = 8
+export const standard = 9
+export const premium = 10

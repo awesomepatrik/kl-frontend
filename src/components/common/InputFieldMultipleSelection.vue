@@ -1,0 +1,265 @@
+<template>
+    <div :class="wrapper">
+
+        <!--current item entries -->
+        <div class="flex flex-col w-full gap-2" >
+            <label v-if="props.label" :for="props.id" class="control-label tracking-[0.1em]">{{props.label}}</label>
+
+            <div class="flex justify-between gap-1 items-start bg-control-blue rounded-md shadow-sm w-full focus:outline-none cursor-pointer"
+                :class="props.errorMessage ? 'border border-red-500': 'border border-default-border'" 
+            >
+
+                <div @click="focusField" class="flex w-8/12 lg:w-10/12 flex-wrap space-x-1">
+                    <div v-for="(item,index) in itemEntries" :key="index" class="bg-control-blue flex items-center border border-gray-300 p-1 shadow-lg rounded-lg control-label mt-[0.3rem] mb-2" :class="[{'ml-2 mt-2': index === 0}]">
+                        {{ selectionItems.length > 0 ? item.text : item }}
+                        <svg @click.stop="removeItemEntry(item)" class="cursor-pointer" width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.8492 4.53418L3.77818 11.6052" stroke="#D64545" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.7782 4.53418L10.8493 11.6052" stroke="#D64545" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>  
+                    
+                    <template v-if="selectionItems.length > 0">
+                        <input v-model="itemEntry" :placeholder="(props.placeholder ? props.placeholder : props.label)" :id="props.id" name="subject" type="text"
+                            :class="classInput"
+                            @input="filterSelection"
+                        />
+                    </template>
+
+                    <template v-else>
+                        <input v-model="itemEntry" :placeholder="(props.placeholder ? props.placeholder : props.label)" :id="props.id" name="subject" type="text"
+                            :class="classInput"
+                            @keyup.enter="addEntry"
+                        />
+                    </template>
+                </div>
+                
+            </div>
+            <span class="text-xs font-headline text-red-500 tracking-wide" v-if="props.errorMessage">{{props.errorMessage}}</span>
+        </div>
+
+        <!-- dropdown selection -->
+        <div class="relative w-full" :class="props.errorMessage ? '-mt-7': '-mt-1'" v-if="showSelection" >
+            <div class="absolute flex flex-col w-full z-10 bg-white border border-default-border shadow-lg rounded-b-lg h-auto max-h-56 overflow-y-auto" v-click-outside="closeSelection" >
+                <div v-if="filteredSelectionItems.length > 0">
+                    <div class="flex w-full hover:bg-blue-500 hover:text-white control-label-bold p-2 cursor-pointer" 
+                        v-for="(item, index) in filteredSelectionItems" :key="index"
+                        @click="selectItem(item)"
+                    >
+                        {{item.text}}
+                    </div>
+                </div>
+
+                <div  v-else class="flex h-full w-full justify-center items-center text-black control-label-bold p-5">
+                    - No search result found -
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+   
+</template>
+
+<script>
+
+    import  { ref, watch, computed, onMounted } from 'vue'
+    import { useStore } from 'vuex'
+    import vClickOutside from 'click-outside-vue3'
+    import ButtonInnerBlue from '@/components/common/ButtonInnerBlue.vue'
+    import $ from 'jquery'
+
+    
+    export default {
+        directives:{
+            clickOutside: vClickOutside.directive
+        },
+        components: {ButtonInnerBlue},
+        props:{
+            wrapperClass: {
+                type: String,
+                default: null
+            },
+            inputClass: {
+                type: String,
+                default: null
+            },
+            modelValue: {
+                type: Array,
+                default: []
+            },
+            selectionItems: {
+                type: Array,
+                default: []
+            },
+            label: {
+                type: String,
+                default: null
+            },
+            id: {
+                type: String,
+                default: null
+            },
+            placeholder: {
+                type: String,
+                default: null
+            },
+            errorMessage: {
+                type: String,
+                default: null
+            },
+            addButtonText: {
+                type: String,
+                default: 'Add'
+            },
+            studentAttendance: {
+                type: Array,
+                default: []
+            },            
+        },
+        emits: ['update:modelValue', 'onSelect'],
+        setup(props, {emit}){
+            const store = useStore()
+
+            const itemEntry = ref(null)
+            const itemEntries = ref([])
+            const selectionItems = ref(props.selectionItems)
+            const filteredSelectionItems = ref(props.selectionItems)
+            const showSelection = ref(false)
+
+            const wrapper = computed(() => {
+                return[
+                    'flex flex-col w-full',
+                    props.wrapperClass
+                ]
+            });
+
+            const classInput = computed(() =>{
+                return [
+                    'w-32 bg-control-blue font-semibold text-[11px] md:text-[13px] h-[50px] tracking-[0.1em] p-2 text-black rounded-md  focus:outline-none ',
+                    props.inputClass
+                ]
+            })
+
+            function focusField(){
+                $('#' + props.id).focus()
+                filterSelection()
+                if(selectionItems.value.length > 0) showSelection.value = true
+            }
+
+            function checkItemIfExists(value){
+                let result = false
+
+                if(selectionItems.value.length > 0){
+                    result = itemEntries.value.find((e) =>  e.text?.toUpperCase() === value?.toUpperCase()) ? true : false
+
+                    if(result) return result
+
+                }else{
+                    result = itemEntries.value.find((e) => e?.toUpperCase() === value?.toUpperCase()) ? true : false
+
+                    if(result) return result
+
+                }
+                
+                return result
+            }
+
+            function addEntry(){
+                let item = itemEntry.value.trim()
+
+                if(checkItemIfExists(item)){
+                    store.dispatch('showToaster',{
+                        open:true,
+                        type:'error',
+                        message:'Item already added!'
+                    })
+                }else{
+                    itemEntries.value.push(item)
+                    itemEntry.value = ''
+                    addEntries()
+                }
+            }
+
+            function removeItemEntry(item){
+                if(selectionItems.value.length > 0) {
+                    itemEntries.value = itemEntries.value.filter((entry, key) => entry.value !== item.value)
+                    emit('update:modelValue', itemEntries.value.map((item) => item.value))
+                } else {
+                    itemEntries.value = itemEntries.value.filter((entry, key) => entry !== item)
+                    emit('update:modelValue', itemEntries.value)
+                }
+            }
+
+            function addEntries(){
+                if(selectionItems.value.length > 0)
+                    emit('update:modelValue', itemEntries.value.map((item) => item.value))
+                else
+                    emit('update:modelValue', itemEntries.value)
+            }
+
+            function filterSelection(){
+                showSelection.value = true
+                if(itemEntry.value)
+                    filteredSelectionItems.value = selectionItems.value.filter(x => x.text?.toUpperCase().includes(itemEntry.value?.toUpperCase()))
+                else
+                    filteredSelectionItems.value = selectionItems.value
+            }
+
+            function selectItem(item){
+                if(checkItemIfExists(item.text)){
+                    store.dispatch('showToaster',{
+                        open:true,
+                        type:'error',
+                        message:'Item already added!'
+                    })
+                }else{
+                    itemEntries.value.push(item)
+                    itemEntry.value = ''
+                    emit('onSelect', item)
+                    addEntries();
+                }
+                focusField()
+                showSelection.value = false
+            }
+
+            function closeSelection(){
+                showSelection.value = false
+            }
+
+            function bindValues(){
+                props.modelValue.forEach((item) => {
+                    const findObj = selectionItems.value.length > 0 ? selectionItems.value.find(x => x.value === item) : item
+                    if(findObj) itemEntries.value.push(findObj)
+                })
+            }
+
+            onMounted(() =>{
+                bindValues()
+            })
+
+            watch(() => props.selectionItems, (newVal, oldVal) => {
+                filteredSelectionItems.value = newVal
+                selectionItems.value = newVal
+                bindValues()
+            })
+
+            return {
+                wrapper,
+                classInput,
+                itemEntry,
+                itemEntries,
+                selectionItems,
+                showSelection,
+                addEntry,
+                removeItemEntry,
+                addEntries,
+                filterSelection,
+                selectItem,
+                props,
+                focusField,
+                closeSelection,
+                filteredSelectionItems
+            }
+        }
+    }
+</script>
